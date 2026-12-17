@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>GlucoFood sign-in</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:560px;margin:15vh auto;padding:0 20px;color:#16181d}</style>
+</head><body>
+<h1>GlucoFood</h1>
+<p id="m">Passing the Withings sign-in to GlucoFood on this computer…</p>
+<script>
+// Forwards the Withings OAuth answer (?code=…&state=…) to the GlucoFood script listening on this computer.
+// Nothing is stored or sent anywhere else. The code is useless without the app's secret and expires in 30 s.
+(function () {
+  var q = location.search;
+  if (!/[?&]code=/.test(q)) { document.getElementById('m').textContent = 'This page only completes the GlucoFood sign-in to Withings. Nothing to do here.'; return; }
+  location.replace('http://127.0.0.1:8766/withings' + q);
+  setTimeout(function () { document.getElementById('m').textContent = 'If nothing happens, the GlucoFood script is not running on this computer: ask Claude to start the Withings connection again.'; }, 4000);
+})();
+</script>
+</body></html>
